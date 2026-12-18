@@ -67,6 +67,19 @@ cd frontend
 yarn build && npx cap add android && npx cap open android
 ```
 
+
+### Opción 6 — App nativa para la tienda familiar
+
+`android-native/TrophyTruck-1.0.3.apk` es el mismo tablero (camión 3D, velocímetro, batería, temperatura, autonomía y módulos) empaquetado sin internet, en horizontal y firmado con la llave de la familia, igual que la Tienda. Para regenerarla:
+
+```bash
+cd android-native
+bash tools/copy-web.sh        # compila la web y la copia en app/src/main/assets/web
+./gradlew :app:assembleRelease :app:lintRelease
+```
+
+Si tenías la 1.0.2 con otra firma, desinstálala una vez antes de instalar esta.
+
 ## Pruebas
 
 ```bash
